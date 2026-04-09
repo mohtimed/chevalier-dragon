@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="jeu de l'arme du chevalier dragon">
+        <title>Jeu - Arme du Chevalier-Dragon</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+
+        <header>
+
+        </header>
+
+        <main>
+
+            <section>
+                <div id="conteneur">
+
+                    <!-- ========== PANNEAU GAUCHE : LE FORMULAIRE ========== -->
+                    <div id="panneau-controle">
+                        <h1>L'Arène du Chevalier-Dragon</h1>
+
+                        <form id="formulaire-heros">
+
+                            <!-- Nom du héros -->
+                            <label for="nom">Nom du Héros :</label>
+                            <input type="text" id="nom" placeholder="Entre ton nom">
+
+                            <!-- Classe -->
+                            <label for="classe">Classe :</label>
+                            <select id="classe">
+                                <option value="guerrier">Guerrier</option>
+                                <option value="mage">Mage</option>
+                                <option value="archer">Archer</option>
+                            </select>
+
+                            <!-- Énergie magique -->
+                            <label for="couleur">Énergie Magique :</label>
+                            <input type="color" id="couleur" value="#ff0000">
+
+                            <!-- Puissance -->
+                            <label for="puissance">Puissance : <span id="valeur-puissance">10</span></label>
+                            <input type="range" id="puissance" min="10" max="100" value="10">
+
+                            <!-- Bouclier -->
+                            <label>
+                                <input type="checkbox" id="bouclier">
+                                Porter un bouclier ?
+                            </label>
+
+                            <!-- Bouton submit -->
+                            <button type="submit" id="btn-lancer">Lancer l'Attaque !</button>
+
+                        </form>
+                    </div>
+
+                    <!-- ========== PANNEAU DROIT : L'ARÈNE ========== -->
+                    <div id="arene">
+
+                        <!-- Nom du héros en temps réel -->
+                        <h2 id="nom-arene">Ton Héros</h2>
+
+                        <!-- Image du héros -->
+                        <img id="img-heros" src="img/chevalier-guerrier-removebg-preview.png" alt="Héros">
+
+                        <!-- Icône de l'arme -->
+                        <img id="icone-arme" src="img/icone-epee.webp" alt="arme">
+
+                        <!-- Bouclier (caché par défaut) -->
+                        <img id="img-bouclier" src="img/bouclier.png" alt="Bouclier" style="display: none;">
+
+                        <!-- Dragon (caché par défaut) -->
+                        <div id="zone-dragon" style="display: none;">
+                            <img id="img-dragon" src="img/dragon.png" alt="Dragon">
+
+                            <!-- Barre de vie du dragon -->
+                            <p>Vie du Dragon :</p>
+                            <div id="conteneur-vie">
+                                <div id="barre-vie"></div>
+                            </div>
+
+                            <!-- Bouton attaquer (caché par défaut) -->
+                            <button id="btn-attaquer" style="display: none;">ATTAQUER</button>
+                        </div>
+
+                        <!-- Message de victoire (caché par défaut) -->
+                        <p id="message-victoire" style="display: none;">VICTOIRE !</p>
+
+                    </div>
+
+                    <!-- ========== PANNEAU LOOT (caché par défaut) ========== -->
+                    <div id="zone-loot" style="display: none;">
+                        <h3>Butin Trouvé :</h3>
+                        <p id="nom-butin"></p>
+                        <button id="btn-ajouter">Ajouter à l'inventaire</button>
+
+                        <h3>Inventaire :</h3>
+                        <ul id="liste-inventaire"></ul>
+
+                        <p>Pièces d'or : <span id="pieces-or">0</span></p>
+                    </div>
+
+                </div>
+            </section>
+        
+        </main>
+
+        <footer>
+
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>

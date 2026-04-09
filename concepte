@@ -1,0 +1,18 @@
+etape 1 — La Préparation (le formulaire)
+Le joueur commence par renseigner le nom de son héros dans un champ texte. Dès qu'il tape une lettre, le nom s'affiche instantanément dans l'arène au-dessus de l'image du héros.L'arène reflète les choix du joueur en direct grâce à l'événement oninput.
+Ensuite, le joueur choisit sa classe parmi trois options : Guerrier, Mage ou Archer. Ce choix change automatiquement l'image du héros dans l'arène, ainsi que l'icône de l'arme affichée. Un Guerrier aura une épée, un Mage un bâton, un Archer un arc.
+Le joueur choisit aussi une couleur via un sélecteur de couleur. Cette couleur s'applique comme une ombre lumineuse autour de l'image du héros, pour simuler son aura magique. Cela se fait avec la propriété CSS box-shadow appliquée directement via JavaScript.
+Il peut également régler sa puissance d'attaque avec un curseur qui va de 10 à 100. Plus la valeur est haute, plus les dégâts infligés au dragon seront importants lors du combat.
+Enfin, une case à cocher permet d'équiper un bouclier. Si la case est cochée, une image de bouclier apparaît dans l'arène. Si elle est décochée, l'image disparaît.
+
+etape 2 — Le Lancement du Combat (le submit)
+Quand le joueur clique sur "Lancer l'Attaque !", on intercepte l'événement avec preventDefault() pour empêcher la page de se recharger. On vérifie d'abord que le nom du héros fait au moins 3 caractères. Si ce n'est pas le cas, on affiche un message d'erreur et on ne va pas plus loin.
+Si la validation est correcte, le jeu bascule en mode combat : le formulaire se grise ou se cache, l'image du dragon apparaît dans l'arène (elle était cachée jusque-là), et un bouton "ATTAQUER ⚔️" apparaît pour que le joueur puisse commencer le duel.
+
+etape 3 — Le Combat (la boucle de jeu)
+La vie du dragon est représentée par une barre rouge dont la largeur en pourcentage correspond à ses points de vie. Au départ, elle est à 100% (par exemple 500 points de vie).
+À chaque clic sur le bouton "Attaquer", une fonction se déclenche. Elle récupère la valeur du curseur de puissance, la soustrait à la vie du dragon, puis recalcule la largeur de la barre en conséquence. Si la vie tombe à zéro ou en dessous, la barre disparaît et un message "VICTOIRE !" s'affiche à l'écran.
+
+etape 4 — Le Butin (le loot)
+Une fois le dragon vaincu, une nouvelle section apparaît dans le DOM. Le jeu tire aléatoirement un objet parmi une liste prédéfinie (par exemple : "Épée de Feu", "Potion de Soin", "Gemme Bleue") et le propose au joueur.
+Le joueur peut alors ajouter cet objet à son inventaire en cliquant sur "Ajouter à l'inventaire". Cela crée un nouvel élément <li> dans une liste <ul> visible à l'écran. Chaque objet dans la liste possède deux boutons : "Jeter", qui supprime l'élément du DOM avec .remove(), et "Vendre", qui supprime également l'objet mais ajoute en plus 50 pièces d'or à un compteur affiché sur la page.
